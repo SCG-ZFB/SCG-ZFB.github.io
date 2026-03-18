@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>第二管理公司 - 数据资源库搜索</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f2f5fa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 80px;
+
+            /* 👇 以下是添加的背景图片样式 */
+            background-image: url(bg.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        .logo {
+            width: 280px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        .main-title {
+            font-size: 28px;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            display: flex;
+            width: 680px;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        #keyword {
+            flex: 1;
+            padding: 16px 22px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+        #keyword:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        #searchBtn {
+            padding: 16px 30px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #searchBtn:hover {
+            background-color: #2563eb;
+        }
+        .result-area {
+            width: 680px;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .file-item {
+            padding: 14px 0;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        .filename {
+            font-size: 16px;
+            color: #2563eb;
+            font-weight: 500;
+        }
+        .empty {
+            text-align: center;
+            color: #9ca3af;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+
+    <h1 class="main-title">数据资源库</h1>
+
+    <div class="search-box">
+        <input type="text" id="keyword" placeholder="请输入关键词搜索文件">
+        <button id="searchBtn">搜索</button>
+    </div>
+
+    <div class="result-area" id="result"></div>
+
+    <script>
+        const files = [
+            {name: "项目资料.pdf"},
+            {name: "财务报表.xlsx"},
+            {name: "技术手册.docx"},
+            {name: "设计素材.zip"},
+            {name: "年度总结.pptx"}
+        ];
+
+        const btn = document.getElementById("searchBtn");
+        input = document.getElementById("keyword");
+        result = document.getElementById("result");
+
+        function search() {
+            const key = input.value.trim().toLowerCase();
+            let html = "";
+            if (!key) {
+                html = '<div class="empty">请输入搜索内容</div>';
+                result.innerHTML = html;
+                return;
+            }
+            const list = files.filter(f => f.name.toLowerCase().includes(key));
+            if (list.length === 0) {
+                html = '<div class="empty">未找到相关文件</div>';
+            } else {
+                list.forEach(item => {
+                    html += `<div class="file-item"><div class="filename">${item.name}</div></div>`;
+                });
+            }
+            result.innerHTML = html;
+        }
+
+        btn.onclick = search;
+        input.onkeydown = e => {
+            if (e.key === "Enter") search();
+        };
+    </script>
+</body>
+</html>
